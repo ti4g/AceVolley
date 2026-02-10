@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ace Volley">
+    <meta name="theme-color" content="#0D0D14">
+    <title>Login | Ace Volleyball Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            padding-top: calc(24px + env(safe-area-inset-top));
+            padding-bottom: calc(24px + env(safe-area-inset-bottom));
+            background: var(--gradient-hero);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-bg-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(61, 90, 254, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .login-box {
+            background: var(--gradient-card);
+            border-radius: var(--border-radius-lg);
+            padding: 48px;
+            width: 100%;
+            max-width: 440px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .login-logo-icon {
+            font-size: 3rem;
+            animation: bounce 2s infinite;
+        }
+
+        .login-logo-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 0.05em;
+        }
+
+        .login-header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-dark);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-sm);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition-fast);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .form-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--color-primary);
+        }
+
+        .form-checkbox label {
+            color: var(--text-secondary);
+            cursor: pointer;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .form-link {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-fast);
+        }
+
+        .form-link:hover {
+            text-decoration: underline;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-primary);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            box-shadow: var(--shadow-glow);
+            margin-top: 8px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 60px rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 32px 0;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-social {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-dark);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-sm);
+            color: var(--text-primary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-social:hover {
+            border-color: var(--color-primary);
+            background: var(--bg-card-hover);
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 32px;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .login-footer a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            z-index: 10;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(13, 13, 20, 0.8);
+            border-radius: var(--border-radius-sm);
+            backdrop-filter: blur(10px);
+            transition: var(--transition-fast);
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            background: rgba(13, 13, 20, 0.95);
+            transform: translateX(-4px);
+        }
+
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 32px 24px;
+                border-radius: var(--border-radius-md);
+            }
+
+            .login-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .login-logo-text {
+                font-size: 1.5rem;
+            }
+
+            .login-logo-icon {
+                font-size: 2.5rem;
+            }
+
+            .form-input {
+                font-size: 16px; /* Previne zoom no iOS */
+            }
+
+            .back-link {
+                top: calc(12px + env(safe-area-inset-top));
+                left: 16px;
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-bg-pattern"></div>
+        
+        <a href="index.html" class="back-link">
+            <span>←</span>
+            <span>Voltar</span>
+        </a>
+
+        <div class="login-box">
+            <div class="login-header">
+                <div class="login-logo">
+                    <span class="login-logo-icon">🏐</span>
+                    <span class="login-logo-text">ACE<span class="highlight">VOLLEY</span></span>
+                </div>
+                <h1>Bem-vindo de volta!</h1>
+                <p>Entre para continuar comprando</p>
+            </div>
+
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="email" class="form-label">E-mail</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-input" 
+                        placeholder="seu@email.com" 
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Senha</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        class="form-input" 
+                        placeholder="••••••••" 
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <div class="form-options">
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Lembrar-me</label>
+                    </div>
+                    <a href="#" class="form-link">Esqueceu a senha?</a>
+                </div>
+
+                <button type="submit" class="btn-login">Entrar</button>
+            </form>
+
+            <div class="login-divider">
+                <span>ou</span>
+            </div>
+
+            <button class="btn-social" id="googleLogin">
+                <span>🔍</span>
+                <span>Continuar com Google</span>
+            </button>
+
+            <div class="login-footer">
+                <p>Não tem uma conta? <a href="#">Cadastre-se aqui</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Previne zoom no iOS ao focar inputs
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('.form-input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    if (window.innerWidth <= 480) {
+                        setTimeout(() => {
+                            window.scrollTo(0, 0);
+                        }, 100);
+                    }
+                });
+            });
+
+            // Validação e submissão do formulário
+            const loginForm = document.getElementById('loginForm');
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                // Validação básica
+                if (!email || !password) {
+                    showNotification('Por favor, preencha todos os campos.', 'error');
+                    return;
+                }
+
+                // Simulação de login (aqui você integraria com seu backend)
+                showNotification('Entrando...', 'info');
+                
+                setTimeout(() => {
+                    showNotification('Login realizado com sucesso! 🎉', 'success');
+                    // Redireciona após 1 segundo
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1000);
+                }, 1500);
+            });
+
+            // Botão Google (simulação)
+            document.getElementById('googleLogin').addEventListener('click', () => {
+                showNotification('Redirecionando para Google...', 'info');
+                // Aqui você integraria com OAuth do Google
+            });
+        });
+
+        // Sistema de notificações (reutilizado do script principal)
+        function showNotification(message, type = 'info') {
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+
+            Object.assign(notification.style, {
+                position: 'fixed',
+                bottom: '24px',
+                right: '24px',
+                padding: '16px 24px',
+                borderRadius: '12px',
+                color: 'white',
+                fontWeight: '500',
+                zIndex: '9999',
+                transform: 'translateY(100px)',
+                opacity: '0',
+                transition: 'all 0.3s ease',
+                maxWidth: '90%',
+                boxShadow: '0 10px 40px rgba(0, 0, 0, 0.3)'
+            });
+
+            const colors = {
+                success: '#10B981',
+                error: '#EF4444',
+                info: '#3B82F6'
+            };
+            notification.style.background = colors[type] || colors.info;
+
+            document.body.appendChild(notification);
+
+            requestAnimationFrame(() => {
+                notification.style.transform = 'translateY(0)';
+                notification.style.opacity = '1';
+            });
+
+            setTimeout(() => {
+                notification.style.transform = 'translateY(100px)';
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

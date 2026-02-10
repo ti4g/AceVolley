@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ace Volley">
+    <meta name="theme-color" content="#0D0D14">
+    <title>Finalizar Compra | Ace Volleyball Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .checkout-container {
+            min-height: 100vh;
+            background: var(--bg-dark);
+            padding-top: calc(80px + env(safe-area-inset-top));
+            padding-bottom: calc(24px + env(safe-area-inset-bottom));
+        }
+
+        .checkout-header {
+            background: var(--bg-card);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 24px 0;
+            margin-bottom: 32px;
+        }
+
+        .checkout-header .container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-link-checkout {
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--bg-dark);
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition-fast);
+            font-size: 0.9rem;
+        }
+
+        .back-link-checkout:hover {
+            background: var(--bg-card-hover);
+            transform: translateX(-4px);
+        }
+
+        .checkout-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.75rem;
+            margin: 0;
+        }
+
+        .checkout-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .checkout-form-section {
+            background: var(--gradient-card);
+            border-radius: var(--border-radius-lg);
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-label .required {
+            color: var(--color-primary);
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-dark);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-sm);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition-fast);
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-select {
+            cursor: pointer;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .payment-option {
+            position: relative;
+        }
+
+        .payment-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .payment-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-dark);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .payment-option input[type="radio"]:checked + .payment-label {
+            border-color: var(--color-primary);
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .payment-icon {
+            font-size: 1.5rem;
+        }
+
+        .payment-info {
+            flex: 1;
+        }
+
+        .payment-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .payment-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .checkout-summary {
+            position: sticky;
+            top: calc(100px + env(safe-area-inset-top));
+            background: var(--gradient-card);
+            border-radius: var(--border-radius-lg);
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: fit-content;
+        }
+
+        .summary-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .summary-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .summary-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .summary-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--border-radius-sm);
+            object-fit: cover;
+            background: var(--bg-dark);
+            flex-shrink: 0;
+        }
+
+        .summary-item-info {
+            flex: 1;
+        }
+
+        .summary-item-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .summary-item-details {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .summary-item-price {
+            font-weight: 700;
+            color: var(--color-primary);
+            font-size: 0.95rem;
+        }
+
+        .summary-totals {
+            margin-bottom: 24px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .summary-line.total {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 16px;
+            margin-top: 16px;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .summary-line .value {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .summary-line.total .value {
+            font-size: 1.25rem;
+        }
+
+        .btn-submit-order {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-primary);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            box-shadow: var(--shadow-glow);
+            margin-top: 8px;
+        }
+
+        .btn-submit-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 60px rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-submit-order:active {
+            transform: translateY(0);
+        }
+
+        .btn-submit-order:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 12px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: var(--border-radius-sm);
+            color: #10B981;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 1024px) {
+            .checkout-content {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-summary {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .checkout-container {
+                padding-top: calc(70px + env(safe-area-inset-top));
+            }
+
+            .checkout-form-section {
+                padding: 24px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-summary {
+                padding: 24px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .checkout-header {
+                padding: 16px 0;
+            }
+
+            .checkout-title {
+                font-size: 1.5rem;
+            }
+
+            .checkout-form-section {
+                padding: 20px 16px;
+            }
+
+            .section-title {
+                font-size: 1.25rem;
+            }
+
+            .form-input,
+            .form-select {
+                font-size: 16px; /* Previne zoom no iOS */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🏐</span>
+                <span class="logo-text">ACE<span class="highlight">VOLLEY</span></span>
+            </a>
+            <nav class="nav" id="mainNav">
+                <a href="index.html#produtos">Produtos</a>
+                <a href="index.html#sobre">Sobre</a>
+                <a href="index.html#contato">Contato</a>
+            </nav>
+            <div class="header-actions">
+                <a href="index.html" class="cart-btn" aria-label="Voltar para loja">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="checkout-container">
+        <div class="checkout-header">
+            <div class="container">
+                <a href="index.html" class="back-link-checkout">
+                    <span>←</span>
+                    <span>Voltar</span>
+                </a>
+                <h1 class="checkout-title">Finalizar Compra</h1>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="checkout-content">
+                <!-- Formulário -->
+                <div class="checkout-form">
+                    <form id="checkoutForm">
+                        <!-- Dados Pessoais -->
+                        <div class="checkout-form-section">
+                            <h2 class="section-title">Dados Pessoais</h2>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Nome Completo <span class="required">*</span></label>
+                                    <input type="text" class="form-input" name="fullName" required placeholder="Seu nome completo">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">CPF <span class="required">*</span></label>
+                                    <input type="text" class="form-input" name="cpf" required placeholder="000.000.000-00" maxlength="14">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">E-mail <span class="required">*</span></label>
+                                    <input type="email" class="form-input" name="email" required placeholder="seu@email.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Telefone <span class="required">*</span></label>
+                                    <input type="tel" class="form-input" name="phone" required placeholder="(11) 99999-9999" maxlength="15">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Endereço de Entrega -->
+                        <div class="checkout-form-section">
+                            <h2 class="section-title">Endereço de Entrega</h2>
+                            
+                            <div class="form-group">
+                                <label class="form-label">CEP <span class="required">*</span></label>
+                                <input type="text" class="form-input" name="cep" required placeholder="00000-000" maxlength="9" id="cep">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group" style="grid-column: 1 / -1;">
+                                    <label class="form-label">Endereço <span class="required">*</span></label>
+                                    <input type="text" class="form-input" name="address" required placeholder="Rua, Avenida, etc.">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Número <span class="required">*</span></label>
+                                    <input type="text" class="form-input" name="number" required placeholder="123">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Complemento</label>
+                                    <input type="text" class="form-input" name="complement" placeholder="Apto, Bloco, etc.">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Bairro <span class="required">*</span></label>
+                                    <input type="text" class="form-input" name="neighborhood" required placeholder="Seu bairro">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Cidade <span class="required">*</span></label>
+                                    <input type="text" class="form-input" name="city" required placeholder="Sua cidade">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Estado <span class="required">*</span></label>
+                                    <select class="form-select" name="state" required>
+                                        <option value="">Selecione</option>
+                                        <option value="AC">Acre</option>
+                                        <option value="AL">Alagoas</option>
+                                        <option value="AP">Amapá</option>
+                                        <option value="AM">Amazonas</option>
+                                        <option value="BA">Bahia</option>
+                                        <option value="CE">Ceará</option>
+                                        <option value="DF">Distrito Federal</option>
+                                        <option value="ES">Espírito Santo</option>
+                                        <option value="GO">Goiás</option>
+                                        <option value="MA">Maranhão</option>
+                                        <option value="MT">Mato Grosso</option>
+                                        <option value="MS">Mato Grosso do Sul</option>
+                                        <option value="MG">Minas Gerais</option>
+                                        <option value="PA">Pará</option>
+                                        <option value="PB">Paraíba</option>
+                                        <option value="PR">Paraná</option>
+                                        <option value="PE">Pernambuco</option>
+                                        <option value="PI">Piauí</option>
+                                        <option value="RJ">Rio de Janeiro</option>
+                                        <option value="RN">Rio Grande do Norte</option>
+                                        <option value="RS">Rio Grande do Sul</option>
+                                        <option value="RO">Rondônia</option>
+                                        <option value="RR">Roraima</option>
+                                        <option value="SC">Santa Catarina</option>
+                                        <option value="SP">São Paulo</option>
+                                        <option value="SE">Sergipe</option>
+                                        <option value="TO">Tocantins</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Método de Pagamento -->
+                        <div class="checkout-form-section">
+                            <h2 class="section-title">Método de Pagamento</h2>
+                            
+                            <div class="payment-methods">
+                                <div class="payment-option">
+                                    <input type="radio" name="payment" id="creditCard" value="credit" required checked>
+                                    <label for="creditCard" class="payment-label">
+                                        <span class="payment-icon">💳</span>
+                                        <div class="payment-info">
+                                            <div class="payment-name">Cartão de Crédito</div>
+                                            <div class="payment-desc">Parcelamento em até 12x</div>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="payment-option">
+                                    <input type="radio" name="payment" id="pix" value="pix" required>
+                                    <label for="pix" class="payment-label">
+                                        <span class="payment-icon">📱</span>
+                                        <div class="payment-info">
+                                            <div class="payment-name">PIX</div>
+                                            <div class="payment-desc">5% de desconto</div>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="payment-option">
+                                    <input type="radio" name="payment" id="boleto" value="boleto" required>
+                                    <label for="boleto" class="payment-label">
+                                        <span class="payment-icon">🏦</span>
+                                        <div class="payment-info">
+                                            <div class="payment-name">Boleto</div>
+                                            <div class="payment-desc">Vencimento em 3 dias</div>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="payment-option">
+                                    <input type="radio" name="payment" id="debit" value="debit" required>
+                                    <label for="debit" class="payment-label">
+                                        <span class="payment-icon">💳</span>
+                                        <div class="payment-info">
+                                            <div class="payment-name">Débito</div>
+                                            <div class="payment-desc">Desconto imediato</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Campos do cartão (aparecem quando selecionado) -->
+                            <div id="cardFields" style="display: block;">
+                                <div class="form-group">
+                                    <label class="form-label">Número do Cartão <span class="required">*</span></label>
+                                    <input type="text" class="form-input" name="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Validade <span class="required">*</span></label>
+                                        <input type="text" class="form-input" name="cardExpiry" placeholder="MM/AA" maxlength="5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">CVV <span class="required">*</span></label>
+                                        <input type="text" class="form-input" name="cardCvv" placeholder="123" maxlength="4">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Nome no Cartão <span class="required">*</span></label>
+                                    <input type="text" class="form-input" name="cardName" placeholder="Nome como está no cartão">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Parcelas</label>
+                                    <select class="form-select" name="installments">
+                                        <option value="1">1x sem juros</option>
+                                        <option value="2">2x sem juros</option>
+                                        <option value="3">3x sem juros</option>
+                                        <option value="4">4x sem juros</option>
+                                        <option value="5">5x sem juros</option>
+                                        <option value="6">6x sem juros</option>
+                                        <option value="7">7x sem juros</option>
+                                        <option value="8">8x sem juros</option>
+                                        <option value="9">9x sem juros</option>
+                                        <option value="10">10x sem juros</option>
+                                        <option value="11">11x sem juros</option>
+                                        <option value="12">12x sem juros</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Resumo do Pedido -->
+                <div class="checkout-summary">
+                    <h2 class="summary-title">Resumo do Pedido</h2>
+                    
+                    <div class="summary-items" id="summaryItems">
+                        <!-- Itens serão inseridos via JavaScript -->
+                    </div>
+
+                    <div class="summary-totals">
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <span class="value" id="summarySubtotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Frete</span>
+                            <span class="value" id="summaryShipping">R$ 15,00</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Desconto</span>
+                            <span class="value" id="summaryDiscount">- R$ 0,00</span>
+                        </div>
+                        <div class="summary-line total">
+                            <span>Total</span>
+                            <span class="value" id="summaryTotal">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" form="checkoutForm" class="btn-submit-order" id="submitOrder">
+                        Finalizar Pedido
+                    </button>
+
+                    <div class="security-badge">
+                        <span>🔒</span>
+                        <span>Compra 100% segura e protegida</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Carrega itens do carrinho
+        function loadCartItems() {
+            const cartItems = JSON.parse(localStorage.getItem('aceVolleyCart')) || [];
+            const summaryItems = document.getElementById('summaryItems');
+            
+            if (cartItems.length === 0) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Renderiza itens
+            summaryItems.innerHTML = cartItems.map(item => {
+                const price = parseFloat(item.price.replace('R$', '').replace(/\./g, '').replace(',', '.'));
+                const quantity = item.quantity || 1;
+                const itemTotal = price * quantity;
+
+                return `
+                    <div class="summary-item">
+                        <img src="${item.image || ''}" alt="${item.name}" class="summary-item-image"
+                             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'60\\' height=\\'60\\'%3E%3Crect fill=\\'%2316162A\\' width=\\'60\\' height=\\'60\\'/%3E%3Ctext x=\\'50%25\\' y=\\'50%25\\' text-anchor=\\'middle\\' dy=\\'.3em\\' fill=\\'%23FF6B35\\' font-size=\\'20\\'%3E🏐%3C/text%3E%3C/svg%3E'">
+                        <div class="summary-item-info">
+                            <div class="summary-item-name">${item.name}</div>
+                            <div class="summary-item-details">Qtd: ${quantity}</div>
+                        </div>
+                        <div class="summary-item-price">R$ ${itemTotal.toFixed(2).replace('.', ',')}</div>
+                    </div>
+                `;
+            }).join('');
+
+            // Calcula totais
+            updateTotals(cartItems);
+        }
+
+        // Atualiza totais
+        function updateTotals(cartItems) {
+            const subtotal = cartItems.reduce((sum, item) => {
+                const price = parseFloat(item.price.replace('R$', '').replace(/\./g, '').replace(',', '.'));
+                const quantity = item.quantity || 1;
+                return sum + (price * quantity);
+            }, 0);
+
+            const shipping = 15.00;
+            const discount = 0; // Pode ser calculado baseado no método de pagamento
+            const total = subtotal + shipping - discount;
+
+            document.getElementById('summarySubtotal').textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+            document.getElementById('summaryShipping').textContent = `R$ ${shipping.toFixed(2).replace('.', ',')}`;
+            document.getElementById('summaryDiscount').textContent = `- R$ ${discount.toFixed(2).replace('.', ',')}`;
+            document.getElementById('summaryTotal').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+
+        // Máscaras de input
+        function applyMasks() {
+            // CPF
+            const cpfInput = document.querySelector('input[name="cpf"]');
+            cpfInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length <= 11) {
+                    value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                    value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                    value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+                    e.target.value = value;
+                }
+            });
+
+            // Telefone
+            const phoneInput = document.querySelector('input[name="phone"]');
+            phoneInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length <= 11) {
+                    value = value.replace(/(\d{2})(\d)/, '($1) $2');
+                    value = value.replace(/(\d{5})(\d)/, '$1-$2');
+                    e.target.value = value;
+                }
+            });
+
+            // CEP
+            const cepInput = document.getElementById('cep');
+            cepInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length <= 8) {
+                    value = value.replace(/(\d{5})(\d)/, '$1-$2');
+                    e.target.value = value;
+                }
+            });
+
+            // Cartão
+            const cardInput = document.querySelector('input[name="cardNumber"]');
+            cardInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                value = value.match(/.{1,4}/g)?.join(' ') || value;
+                e.target.value = value;
+            });
+
+            // Validade
+            const expiryInput = document.querySelector('input[name="cardExpiry"]');
+            expiryInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                }
+                e.target.value = value;
+            });
+        }
+
+        // Mostra/oculta campos do cartão
+        function toggleCardFields() {
+            const paymentMethods = document.querySelectorAll('input[name="payment"]');
+            const cardFields = document.getElementById('cardFields');
+
+            paymentMethods.forEach(method => {
+                method.addEventListener('change', () => {
+                    if (method.value === 'credit' || method.value === 'debit') {
+                        cardFields.style.display = 'block';
+                    } else {
+                        cardFields.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // Submissão do formulário
+        document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitOrder');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Processando...';
+
+            // Simula processamento
+            setTimeout(() => {
+                showNotification('Pedido realizado com sucesso! 🎉', 'success');
+                
+                // Limpa carrinho
+                localStorage.removeItem('aceVolleyCart');
+                
+                // Redireciona para página de sucesso (ou volta para home)
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }, 2000);
+        });
+
+        // Sistema de notificações
+        function showNotification(message, type = 'info') {
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+
+            Object.assign(notification.style, {
+                position: 'fixed',
+                bottom: '24px',
+                right: '24px',
+                padding: '16px 24px',
+                borderRadius: '12px',
+                color: 'white',
+                fontWeight: '500',
+                zIndex: '9999',
+                transform: 'translateY(100px)',
+                opacity: '0',
+                transition: 'all 0.3s ease',
+                maxWidth: '90%',
+                boxShadow: '0 10px 40px rgba(0, 0, 0, 0.3)'
+            });
+
+            const colors = {
+                success: '#10B981',
+                error: '#EF4444',
+                info: '#3B82F6'
+            };
+            notification.style.background = colors[type] || colors.info;
+
+            document.body.appendChild(notification);
+
+            requestAnimationFrame(() => {
+                notification.style.transform = 'translateY(0)';
+                notification.style.opacity = '1';
+            });
+
+            setTimeout(() => {
+                notification.style.transform = 'translateY(100px)';
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCartItems();
+            applyMasks();
+            toggleCardFields();
+        });
+    </script>
+</body>
+</html>

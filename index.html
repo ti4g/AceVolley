@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ace Volley">
+    <meta name="theme-color" content="#0D0D14">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Ace Volleyball Shop | Bolas Mikasa Oficiais</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🏐</span>
+                <span class="logo-text">ACE<span class="highlight">VOLLEY</span></span>
+            </a>
+            <nav class="nav" id="mainNav">
+                <a href="#produtos">Produtos</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#contato">Contato</a>
+            </nav>
+            <div class="header-actions">
+                <button class="cart-btn" aria-label="Carrinho de compras">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <nav class="mobile-nav">
+            <a href="#produtos" class="mobile-nav-link">Produtos</a>
+            <a href="#sobre" class="mobile-nav-link">Sobre</a>
+            <a href="#contato" class="mobile-nav-link">Contato</a>
+        </nav>
+    </div>
+
+    <!-- Modal Carrinho -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-overlay"></div>
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <h2>Meu Carrinho</h2>
+                <button class="cart-close" id="closeCart" aria-label="Fechar carrinho">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="cart-content" id="cartContent">
+                <!-- Itens do carrinho serão inseridos aqui via JavaScript -->
+            </div>
+            
+            <div class="cart-footer" id="cartFooter">
+                <div class="cart-summary">
+                    <div class="cart-total-line">
+                        <span>Subtotal</span>
+                        <span class="cart-subtotal" id="cartSubtotal">R$ 0,00</span>
+                    </div>
+                    <div class="cart-total-line">
+                        <span>Frete</span>
+                        <span class="cart-shipping">Calculado no checkout</span>
+                    </div>
+                    <div class="cart-total-line cart-total-final">
+                        <span>Total</span>
+                        <span class="cart-total" id="cartTotal">R$ 0,00</span>
+                    </div>
+                </div>
+                <button class="btn-checkout" id="checkoutBtn">Finalizar Compra</button>
+                <button class="btn-continue-shopping" id="continueShopping">Continuar Comprando</button>
+            </div>
+            
+            <div class="cart-empty" id="cartEmpty">
+                <div class="cart-empty-icon">🛒</div>
+                <h3>Seu carrinho está vazio</h3>
+                <p>Adicione produtos para começar a comprar</p>
+                <a href="#produtos" class="btn btn-primary">Ver Produtos</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-pattern"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-tag">QUALIDADE MIKASA</span>
+                <h1>ELEVE SEU<br><span class="gradient-text">JOGO</span> AO PRÓXIMO<br>NÍVEL</h1>
+                <p>Bolas de vôlei oficiais Mikasa com padrão FIVB. Tecnologia japonesa para atletas que buscam excelência.</p>
+                <div class="hero-buttons">
+                    <a href="login.html" class="btn btn-primary">Entrar</a>
+                    <a href="#sobre" class="btn btn-secondary">Saiba Mais</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-ball">
+                    <img src="Bola Oficial de Voleibol Mikasa V200W - Padrão FIVB - MIKASA/imgi_92_13_31_40_684_13_11_0_084_bola20oficial20de20voleibol20mikasa20v200w_1.jpg" alt="Bola Mikasa V200W">
+                </div>
+                <div class="hero-badge">
+                    <span class="badge-text">FIVB</span>
+                    <span class="badge-sub">Aprovado</span>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="hero-scroll">
+            <span>Role para baixo</span>
+            <div class="scroll-indicator"></div>
+        </div> -->
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Entrega Rápida</h3>
+                <p>Enviamos para todo o Brasil</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✓</div>
+                <h3>100% Original</h3>
+                <p>Produtos Mikasa autênticos</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Padrão FIVB</h3>
+                <p>Qualidade profissional</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3>Parcelamento</h3>
+                <p>Em até 12x sem juros</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produtos" class="products">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">CATÁLOGO</span>
+                <h2>Nossos <span class="highlight">Produtos</span></h2>
+                <p>Escolha a bola ideal para o seu nível de jogo</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Produto 1 - V200W -->
+                <div class="product-card featured">
+                    <div class="product-badge">MAIS VENDIDO</div>
+                    <div class="product-image">
+                        <img src="Bola Oficial de Voleibol Mikasa V200W - Padrão FIVB - MIKASA/imgi_92_13_31_40_684_13_11_0_084_bola20oficial20de20voleibol20mikasa20v200w_1.jpg" alt="Mikasa V200W" class="img-main">
+                        <img src="Bola Oficial de Voleibol Mikasa V200W - Padrão FIVB - MIKASA/imgi_22_10_6_0_038_Bola20Oficial20de20Voleibol20Mikasa20V200W_2.jpg" alt="Mikasa V200W" class="img-hover">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Profissional</span>
+                        <h3>Mikasa V200W</h3>
+                        <p>Bola Oficial FIVB - Padrão Olimpíadas</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(127)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-old">R$ 999,90</span>
+                            <span class="price-current">R$ 899,00</span>
+                        </div>
+                        <button class="btn-add-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Produto 2 - V200W CEV -->
+                <div class="product-card">
+                    <div class="product-badge new">NOVO</div>
+                    <div class="product-image">
+                        <img src="Bola Oficial de Voleibol Mikasa V200W-CEV Amarela e verde/imgi_25_11_04_44_960_11_4_3_378_mk0001192020v200w20cev20verde20e20amarela_2.jpg" alt="Mikasa V200W CEV" class="img-hover">
+                        <img src="Bola Oficial de Voleibol Mikasa V200W-CEV Amarela e verde/imgi_87_11_04_44_769_11_4_3_382_mk0001192020v200w20cev20verde20e20amarela_1.jpg" alt="Mikasa V200W CEV" class="img-main">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Profissional</span>
+                        <h3>Mikasa V200W-CEV</h3>
+                        <p>Edição Champions League - Verde/Amarela</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(89)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-old">R$ 1099,90</span>
+                            <span class="price-current">R$ 999,00</span>
+                        </div>
+                        <button class="btn-add-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Produto 3 - V330W -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Bola de Voleibol Mikasa V330W - Padrão FIVB/imgi_88_10_6_2_280_Bola20de20Voleibol20Mikasa20V330W2020PadrC3A3o20FIVB_1.jpg" alt="Mikasa V330W" class="img-main">
+                        <img src="Bola de Voleibol Mikasa V330W - Padrão FIVB/imgi_23_10_6_2_269_Bola20de20Voleibol20Mikasa20V330W2020PadrC3A3o20FIVB_2.jpg" alt="Mikasa V330W" class="img-hover">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Intermediário</span>
+                        <h3>Mikasa V330W</h3>
+                        <p>Bola de Treino Padrão FIVB</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(203)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-old">R$ 349,90</span>
+                            <span class="price-current">R$ 299,00</span>
+                        </div>
+                        <button class="btn-add-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Produto 4 - V360W -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Bola de Voleibol Mikasa V360W Amarelo e Azul FIVB/imgi_36_11_04_55_548_11_3_8_813_mk0001212020v360w_1.jpg" alt="Mikasa V360W" class="img-main">
+                        <img src="Bola de Voleibol Mikasa V360W Amarelo e Azul FIVB/imgi_83_11_04_55_449_11_3_7_785_mk0001212020v360w_2.jpg" alt="Mikasa V360W" class="img-hover">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Intermediário</span>
+                        <h3>Mikasa V360W</h3>
+                        <p>Amarelo e Azul - Padrão FIVB</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(156)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-old">R$ 249,90</span>
+                            <span class="price-current">R$ 199,00</span>
+                        </div>
+                        <button class="btn-add-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Produto 5 - VS220W Juvenil -->
+                <div class="product-card">
+                    <div class="product-badge youth">JUVENIL</div>
+                    <div class="product-image">
+                        <img src="Bola de Voleibol Juvenil VS220W-Y-BL Mikasa/imgi_82_10_6_0_095_Bola20de20Voleibol20Juvenil20VS220WYBl20em20Eva20Laminado20Mikasa_1.jpg" alt="Mikasa VS220W" class="img-main">
+                        <img src="Bola de Voleibol Juvenil VS220W-Y-BL Mikasa/imgi_20_10_6_0_024_Bola20de20Voleibol20Juvenil20VS220WYBl20em20Eva20Laminado20Mikasa_2.jpg" alt="Mikasa VS220W" class="img-hover">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Iniciante</span>
+                        <h3>Mikasa VS220W</h3>
+                        <p>Bola Juvenil EVA Laminado</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(74)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-old">R$ 299,90</span>
+                            <span class="price-current">R$ 250,00</span>
+                        </div>
+                        <button class="btn-add-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Produto 6 - VS170W -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Mikasa Bola de Vôlei de Quadra VS170W_ Amazon.com.br_ Esporte/imgi_175_51ilp5AsW2L._AC_SL1000_.jpg" alt="Mikasa VS170W" class="img-main">
+                        <img src="Mikasa Bola de Vôlei de Quadra VS170W_ Amazon.com.br_ Esporte/imgi_226_51Uyss15bOL._AC_SL1000_.jpg" alt="Mikasa VS170W" class="img-hover">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Iniciante</span>
+                        <h3>Mikasa VS170W</h3>
+                        <p>Bola de Vôlei de Quadra</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(98)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-old">R$ 349,90</span>
+                            <span class="price-current">R$ 299,00</span>
+                        </div>
+                        <button class="btn-add-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <span class="section-tag">SOBRE NÓS</span>
+                    <h2>Por que escolher a <span class="highlight">Ace Volley</span>?</h2>
+                    <p>Somos especialistas em equipamentos de vôlei, oferecendo apenas produtos originais das melhores marcas mundiais. A Mikasa é nossa parceira principal, trazendo a mesma qualidade usada em competições olímpicas e mundiais.</p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="about-feature-icon">✓</div>
+                            <div>
+                                <h4>Produtos Certificados</h4>
+                                <p>Todas as bolas possuem selo FIVB de autenticidade</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">✓</div>
+                            <div>
+                                <h4>Garantia Estendida</h4>
+                                <p>6 meses de garantia em todos os produtos</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">✓</div>
+                            <div>
+                                <h4>Suporte Especializado</h4>
+                                <p>Equipe de atletas para te ajudar na escolha</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">5.000+</span>
+                        <span class="stat-label">Clientes Satisfeitos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Produtos Originais</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">4.9</span>
+                        <span class="stat-label">Avaliação Média</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">24h</span>
+                        <span class="stat-label">Envio Expresso</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Pronto para dar o próximo <span class="gradient-text">ACE</span>?</h2>
+                <p>Cadastre-se e receba 10% de desconto na primeira compra!</p>
+                <form class="cta-form">
+                    <input type="email" placeholder="Seu melhor e-mail" required>
+                    <button type="submit" class="btn btn-primary">Quero meu desconto!</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">CONTATO</span>
+                <h2>Fale <span class="highlight">Conosco</span></h2>
+                <p>Estamos prontos para atender você!</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h3>WhatsApp</h3>
+                    <p>(11) 99999-9999</p>
+                    <a href="#" class="contact-link">Chamar agora</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>E-mail</h3>
+                    <p>contato@acevolley.com.br</p>
+                    <a href="#" class="contact-link">Enviar e-mail</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Endereço</h3>
+                    <p>São Paulo, SP - Brasil</p>
+                    <a href="#" class="contact-link">Ver no mapa</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">🏐</span>
+                        <span class="logo-text">ACE<span class="highlight">VOLLEY</span></span>
+                    </a>
+                    <p>Sua loja especializada em equipamentos de vôlei. Qualidade Mikasa para todos os níveis.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <a href="#produtos">Produtos</a>
+                    <a href="#sobre">Sobre</a>
+                    <a href="#contato">Contato</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Ajuda</h4>
+                    <a href="#">FAQ</a>
+                    <a href="#">Trocas e Devoluções</a>
+                    <a href="#">Rastrear Pedido</a>
+                </div>
+                <div class="footer-social">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🐦</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ace Volley Shop. Todos os direitos reservados.</p>
+                <div class="payment-methods">
+                    <span>💳</span>
+                    <span>🏦</span>
+                    <span>📱</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
